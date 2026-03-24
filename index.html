@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUNA Turismo — Comunicación estratégica para destinos</title>
+
+<!-- Tipografías idénticas a la web original de AUNA -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════
+   SISTEMA VISUAL — IDÉNTICO A slateblue-mule-996479.hostingersite.com
+   Fuentes: Playfair Display (logo/títulos serif) + Inter (cuerpo)
+   Paleta: crema #F8F5EF, dorado #C9971C, oscuro #1A1A2E
+   ═══════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #F8F5EF;
+  --bg-white:    #FFFFFF;
+  --bg-alt:      #F2EDE3;
+  --gold:        #C9971C;
+  --gold-light:  #FFF3D0;
+  --gold-btn:    #D4A520;
+  --ink:         #1A1A2E;
+  --text:        #1C1C1C;
+  --text-mid:    #4A4A4A;
+  --text-soft:   #6B6B6B;
+  --border:      #E5DFD3;
+  --r-sm:        8px;
+  --r-md:        14px;
+  --r-lg:        20px;
+  --r-pill:      100px;
+  --sh:          0 4px 24px rgba(0,0,0,0.07);
+  --sh-md:       0 8px 40px rgba(0,0,0,0.11);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════
+   BARRA NAV
+══════════════════════════ */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  height: 64px;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem; font-weight: 600;
+  letter-spacing: 0.1em; color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 2rem; list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.875rem; font-weight: 400;
+  color: var(--text-mid); text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--gold); font-weight: 500; }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.btn-back {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--text-mid); text-decoration: none;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  transition: all .2s;
+}
+.btn-back:hover { border-color: var(--gold); color: var(--gold); }
+.btn-back svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--gold-btn); color: #fff;
+  font-size: 0.875rem; font-weight: 600;
+  padding: 0.55rem 1.4rem;
+  border-radius: var(--r-pill); border: none;
+  cursor: pointer; text-decoration: none;
+  transition: background .2s;
+}
+.btn-primary:hover { background: #b8891a; }
+
+/* ══════════════════════════
+   HERO
+══════════════════════════ */
+.hero {
+  position: relative; min-height: 90vh;
+  display: flex; align-items: center;
+  overflow: hidden; background: var(--ink);
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(26,26,46,.85) 42%, rgba(26,26,46,.35) 100%),
+    url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=85&fit=crop&crop=center') center/cover no-repeat;
+}
+
+.hero-shimmer {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(110deg, transparent 40%, rgba(201,151,28,.07) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 7s ease-in-out infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+canvas#particles {
+  position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.45;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1160px; margin: 0 auto;
+  padding: 7rem 3rem;
+  width: 100%;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--gold-light); color: var(--gold);
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em;
+  padding: .38rem 1rem; border-radius: var(--r-pill);
+  margin-bottom: 1.75rem;
+  opacity: 0; transform: translateY(10px);
+  animation: up .6s ease .1s forwards;
+}
+
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.6);opacity:.5} }
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+  font-weight: 700; line-height: 1.08;
+  color: #fff; max-width: 15ch;
+  margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(16px);
+  animation: up .75s ease .25s forwards;
+}
+.hero-title em { font-style: italic; color: #E8C56A; }
+
+.hero-sub {
+  font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+  color: rgba(255,255,255,.62); max-width: 46ch;
+  margin-bottom: 2.5rem;
+  opacity: 0; transform: translateY(14px);
+  animation: up .75s ease .4s forwards;
+}
+
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: .55rem;
+  margin-bottom: 3rem;
+  opacity: 0; transform: translateY(12px);
+  animation: up .75s ease .55s forwards;
+}
+
+.pill-ghost {
+  font-size: .72rem; font-weight: 500;
+  padding: .4rem 1rem; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.09); color: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  opacity: 0; transform: translateY(10px);
+  animation: up .75s ease .7s forwards;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem; font-weight: 600;
+  color: #E8C56A; line-height: 1;
+}
+.stat-lbl {
+  font-size: .68rem; font-weight: 400;
+  color: rgba(255,255,255,.4);
+  text-transform: uppercase; letter-spacing: .07em;
+  margin-top: 4px;
+}
+
+@keyframes up { to { opacity:1; transform:translateY(0); } }
+
+/* ══════════════════════════
+   SECCIONES
+══════════════════════════ */
+.section { padding: 5.5rem 3rem; }
+.container { max-width: 1160px; margin: 0 auto; }
+
+.section-badge {
+  display: inline-block;
+  background: var(--gold-light); color: var(--gold);
+  font-size: .72rem; font-weight: 600;
+  padding: .33rem .9rem; border-radius: var(--r-pill);
+  margin-bottom: 1.2rem;
+}
+
+.h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  font-weight: 700; line-height: 1.12;
+  color: var(--text); margin-bottom: 1rem;
+}
+.h2 em { font-style: italic; color: var(--gold); font-weight: 500; }
+
+.lead {
+  font-size: 1rem; font-weight: 400; line-height: 1.78;
+  color: var(--text-mid);
+}
+
+.divider { width:100%; height:1px; background:var(--border); }
+
+/* ══════════════════════════
+   PROPUESTA
+══════════════════════════ */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+.card-white {
+  background: var(--bg-white); border-radius: var(--r-lg);
+  box-shadow: var(--sh-md); padding: 2.25rem;
+}
+.card-white h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--text); margin-bottom: .7rem;
+}
+.card-white p { font-size: .88rem; line-height: 1.75; color: var(--text-mid); margin-bottom: 1.2rem; }
+
+.card-gold {
+  background: var(--gold); border-radius: var(--r-lg);
+  padding: 2.25rem; color: #fff;
+}
+.card-gold h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 600; margin-bottom: .75rem;
+}
+.card-gold p { font-size: .88rem; line-height: 1.78; opacity: .92; }
+
+.quote {
+  border-left: 3px solid var(--gold);
+  padding-left: 1.25rem; margin: 1.5rem 0;
+}
+.quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-style: italic;
+  font-weight: 500; color: var(--text); line-height: 1.5;
+}
+
+.checklist { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: .55rem;
+  font-size: .82rem; color: var(--text-mid); line-height: 1.55;
+}
+.checklist li::before {
+  content: '';
+  flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9971C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ══════════════════════════
+   SERVICIOS (6 cards con foto)
+══════════════════════════ */
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.srv-card {
+  background: var(--bg-white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--sh);
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .55s ease, transform .55s ease, box-shadow .3s;
+}
+.srv-card.visible { opacity: 1; transform: translateY(0); }
+.srv-card:hover { box-shadow: var(--sh-md); transform: translateY(-5px) !important; }
+
+.srv-photo {
+  height: 210px;
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative;
+  display: flex; align-items: flex-start; padding: 1.1rem;
+}
+
+.srv-icon {
+  width: 42px; height: 42px;
+  background: var(--gold-btn);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.srv-icon svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: #fff;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.srv-body { padding: 1.5rem 1.75rem 2rem; }
+.srv-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 600;
+  color: var(--text); margin-bottom: .55rem; line-height: 1.2;
+}
+.srv-body p { font-size: .84rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 1.1rem; }
+
+/* ══════════════════════════
+   MÉTODO ACCORDION
+══════════════════════════ */
+.metodo-grid { display: grid; grid-template-columns: 260px 1fr; gap: 4.5rem; align-items: start; }
+
+.metodo-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 6rem; font-weight: 700;
+  line-height: 1; color: var(--border);
+  margin-bottom: 1.25rem;
+}
+.metodo-desc {
+  font-size: .9rem; line-height: 1.78; color: var(--text-mid);
+  border-left: 2px solid var(--gold); padding-left: 1.2rem;
+}
+
+.accordion { display: flex; flex-direction: column; gap: 3px; }
+
+.acc-item {
+  background: var(--bg-white);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  opacity: 0; transform: translateX(14px);
+  transition: opacity .5s ease, transform .5s ease, border-color .25s;
+}
+.acc-item.visible { opacity: 1; transform: translateX(0); }
+.acc-item.open { border-color: var(--gold); }
+
+.acc-head {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.4rem; cursor: pointer;
+}
+.acc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 400;
+  color: var(--border); width: 2rem; flex-shrink: 0;
+  transition: color .25s;
+}
+.acc-item.open .acc-num { color: var(--gold); }
+.acc-title { flex: 1; font-size: .9rem; font-weight: 600; color: var(--text); }
+.acc-toggle {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--bg-alt);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .25s, transform .3s;
+}
+.acc-item.open .acc-toggle { background: var(--gold-light); transform: rotate(45deg); }
+.acc-toggle svg { width:13px; height:13px; stroke:var(--text-soft); fill:none; stroke-width:2.2; stroke-linecap:round; }
+.acc-item.open .acc-toggle svg { stroke: var(--gold); }
+
+.acc-body { max-height: 0; overflow: hidden; transition: max-height .4s cubic-bezier(.4,0,.2,1); }
+.acc-item.open .acc-body { max-height: 220px; }
+.acc-inner { padding: 0 1.4rem 1.4rem 4.1rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip {
+  font-size: .7rem; font-weight: 500;
+  padding: .3rem .8rem; border-radius: var(--r-pill);
+  background: var(--gold-light); color: var(--gold);
+  border: 1px solid #EDD9A3;
+}
+
+/* ══════════════════════════
+   CLIENTES
+══════════════════════════ */
+.clientes-photo {
+  position: relative; border-radius: var(--r-lg);
+  overflow: hidden; height: 520px;
+  background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=85&fit=crop') center/cover;
+}
+.clientes-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,26,46,.65) 0%, transparent 55%);
+}
+.float-card {
+  position: absolute;
+  background: var(--bg-white); border-radius: var(--r-md);
+  box-shadow: var(--sh-md); padding: .85rem 1.2rem;
+}
+.float-card.tr { top:1.5rem; right:1.5rem; }
+.float-card.bl { bottom:1.5rem; left:1.5rem; }
+.float-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem; font-weight: 700;
+  color: var(--gold); line-height: 1;
+}
+.float-lbl { font-size: .7rem; color: var(--text-soft); margin-top: 3px; }
+
+.esp-card {
+  background: var(--bg-white); border-radius: var(--r-lg);
+  box-shadow: var(--sh); padding: 1.9rem 2.1rem;
+  border-left: 4px solid var(--gold); margin-top: 2rem;
+}
+.esp-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 600;
+  color: var(--text); margin-bottom: 1.1rem;
+}
+
+/* ══════════════════════════
+   CTA FINAL
+══════════════════════════ */
+.cta-section {
+  background: var(--ink);
+  padding: 5rem 3rem; text-align: center;
+}
+.cta-inner { max-width: 680px; margin: 0 auto; }
+.cta-inner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; line-height: 1.2;
+  color: #fff; margin-bottom: 1.25rem;
+}
+.cta-inner h2 em { font-style: italic; color: #E8C56A; }
+.btn-cta {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--gold-btn); color: #fff;
+  font-size: .9rem; font-weight: 600;
+  padding: .9rem 2.2rem; border-radius: var(--r-pill);
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn-cta:hover { background: #b8891a; transform: translateY(-2px); }
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 2.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 600;
+  letter-spacing: .1em; color: #fff;
+  text-decoration: none;
+}
+.footer-logo span { color: var(--gold); }
+.footer-copy { font-size: .75rem; color: rgba(255,255,255,.3); }
+
+/* ══════════════════════════
+   MODAL CUESTIONARIO
+══════════════════════════ */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(26,26,46,.7);
+  backdrop-filter: blur(6px);
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--bg-white);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+  animation: modalIn .35s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.92) translateY(20px)} to{opacity:1;transform:none} }
+
+.modal-head {
+  padding: 2rem 2rem 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.modal-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--text);
+}
+.modal-head p { font-size: .82rem; color: var(--text-soft); margin-top: .3rem; }
+.modal-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-alt); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .2s;
+}
+.modal-close:hover { background: var(--border); }
+.modal-close svg { width:14px; height:14px; stroke:var(--text-mid); fill:none; stroke-width:2.2; stroke-linecap:round; }
+
+.modal-body { padding: 1.5rem 2rem 2rem; }
+
+.form-group { margin-bottom: 1.25rem; }
+.form-group label {
+  display: block; font-size: .8rem; font-weight: 600;
+  color: var(--text); margin-bottom: .45rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: .875rem; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: .7rem 1rem;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none; appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,151,28,.12);
+}
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-group select { cursor: pointer; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-submit {
+  width: 100%;
+  background: var(--gold-btn); color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: .9rem; font-weight: 600;
+  padding: .9rem; border-radius: var(--r-pill);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  transition: background .2s;
+}
+.form-submit:hover { background: #b8891a; }
+
+.form-note { font-size: .72rem; color: var(--text-soft); text-align: center; margin-top: .85rem; }
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width: 900px) {
+  .split, .metodo-grid, .srv-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .srv-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 4rem 1.5rem; }
+  .hero-inner { padding: 5.5rem 1.5rem; }
+  .nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .clientes-photo { height: 300px; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+@media (max-width: 560px) {
+  .srv-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <a class="nav-logo" href="https://slateblue-mule-996479.hostingersite.com/">AUNA</a>
+  <ul class="nav-links">
+    <li><a href="https://slateblue-mule-996479.hostingersite.com/">Home</a></li>
+    <li><a href="https://slateblue-mule-996479.hostingersite.com/#servicios">Servicios</a></li>
+    <li><a href="https://slateblue-mule-996479.hostingersite.com/#nosotros">Nosotros</a></li>
+    <li><a href="https://slateblue-mule-996479.hostingersite.com/#contacto">Contacto</a></li>
+    <li><a href="#" class="active">AUNA Turismo</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="btn-back" href="https://slateblue-mule-996479.hostingersite.com/">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Volver a AUNA
+    </a>
+    <a class="btn-primary" href="#" onclick="openModal();return false;">Comenzar</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shimmer"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-inner">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      AUNA Turismo · Comunicación estratégica
+    </div>
+    <h1 class="hero-title">
+      Posicionamiento que convierte destinos en <em>referentes</em>
+    </h1>
+    <p class="hero-sub">
+      Acompañamos a destinos, proyectos turísticos y empresas hoteleras en la construcción de posicionamiento, visibilidad cualificada y reputación internacional sostenible.
+    </p>
+    <div class="hero-pills">
+      <span class="pill-ghost">Posicionamiento experiencial</span>
+      <span class="pill-ghost">Reputación digital</span>
+      <span class="pill-ghost">Narrativa de destino</span>
+      <span class="pill-ghost">Inversión turística</span>
+      <span class="pill-ghost">Marca territorio</span>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">6</div><div class="stat-lbl">Líneas de servicio</div></div>
+      <div><div class="stat-num">7</div><div class="stat-lbl">Pasos del método</div></div>
+      <div><div class="stat-num">2</div><div class="stat-lbl">Mercados clave</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROPUESTA ══ -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="split">
+      <div>
+        <span class="section-badge">Propuesta de valor</span>
+        <h2 class="h2">No somos una agencia de marketing.<br>Somos una firma de <em>posicionamiento</em>.</h2>
+        <p class="lead" style="margin-bottom:1.5rem;">AUNA Turismo trabaja directamente con la alta dirección de destinos y proyectos turísticos que necesitan construir credibilidad, atraer inversión y generar visibilidad internacional sostenible.</p>
+        <div class="quote">
+          <p>"Ayudamos a destinos y proyectos turísticos a posicionarse con credibilidad, atraer inversión y generar visibilidad internacional sostenible."</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="card-white">
+          <h3>Ecosistema de posicionamiento</h3>
+          <p>Hoy no se hacen campañas. Se diseña arquitectura de presencia. Un sistema continuo de influencia y visibilidad que convierte la comunicación en la herramienta real de crecimiento.</p>
+          <ul class="checklist">
+            <li>Posicionamiento experiencial y reputación digital</li>
+            <li>Narrativa de destino y marca territorio</li>
+            <li>Inversión turística y contenido estratégico</li>
+          </ul>
+        </div>
+        <div class="card-gold">
+          <h3>Nuestro diferencial</h3>
+          <p>Enfoque boutique senior. Trabajo directo con la dirección. No ejecutamos redes sociales ni contratamos publicidad masiva. Diseñamos estrategia, dirigimos posicionamiento e influimos en decisiones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ SERVICIOS ══ -->
+<section class="section" style="background:var(--bg-alt);" id="servicios-turismo">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <span class="section-badge">6 líneas de servicio</span>
+      <h2 class="h2" style="max-width:580px;margin:0 auto 1rem;">Todo lo que <em>construye</em> posicionamiento real</h2>
+      <p class="lead" style="max-width:58ch;margin:0 auto;text-align:center;">Desde el diagnóstico hasta la visibilidad internacional. Cada línea es un sistema de influencia, no un servicio aislado.</p>
+    </div>
+    <div class="srv-grid">
+
+      <!-- 1. Posicionamiento de destinos — vista aérea de un territorio/destino icónico -->
+      <div class="srv-card" data-delay="0">
+        <div class="srv-photo" style="background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.5) 100%) center/cover, url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=85&fit=crop&crop=center') center/cover;">
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+        </div>
+        <div class="srv-body">
+          <h3>Posicionamiento estratégico de destinos</h3>
+          <p>Planificación, narrativa, reputación y visibilidad internacional para destinos, regiones y organismos de promoción.</p>
+          <ul class="checklist">
+            <li>Definición del relato del destino</li>
+            <li>Arquitectura de marca territorial</li>
+            <li>Hoja de ruta de visibilidad</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Proyectos hoteleros — hotel de lujo, lobby o exterior premium -->
+      <div class="srv-card" data-delay="100">
+        <div class="srv-photo" style="background:linear-gradient(to bottom,rgba(0,0,0,.08) 0%,rgba(0,0,0,.52) 100%) center/cover, url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=900&q=85&fit=crop&crop=center') center/cover;">
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+        </div>
+        <div class="srv-body">
+          <h3>Comunicación para proyectos hoteleros</h3>
+          <p>Posicionamiento previo a apertura, storytelling del proyecto y acompañamiento reputacional completo.</p>
+          <ul class="checklist">
+            <li>Estrategia de lanzamiento</li>
+            <li>Visibilidad mediática cualificada</li>
+            <li>Eventos de influencia</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Inversión turística — reunión ejecutiva de alto nivel, inversores -->
+      <div class="srv-card" data-delay="200">
+        <div class="srv-photo" style="background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.52) 100%) center/cover, url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&q=85&fit=crop&crop=center') center/cover;">
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+        </div>
+        <div class="srv-body">
+          <h3>Atracción de inversión turística</h3>
+          <p>Diseño del relato para inversores, presentaciones estratégicas y organización de encuentros empresariales de alto nivel.</p>
+          <ul class="checklist">
+            <li>Estrategia de reputación territorial</li>
+            <li>Comunicación institucional</li>
+            <li>Encuentros con fondos y promotores</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Visibilidad internacional — foro internacional, conferencia, medios -->
+      <div class="srv-card" data-delay="0">
+        <div class="srv-photo" style="background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.52) 100%) center/cover, url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=900&q=85&fit=crop&crop=center') center/cover;">
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.38a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+        </div>
+        <div class="srv-body">
+          <h3>Visibilidad internacional</h3>
+          <p>Posicionamiento en medios estratégicos, liderazgo institucional y eventos de alto impacto a nivel global.</p>
+          <ul class="checklist">
+            <li>Participación en foros internacionales</li>
+            <li>Agenda relacional diseñada</li>
+            <li>Medios turismo e inversión</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Inteligencia IA — datos, tecnología, pantallas de análisis -->
+      <div class="srv-card" data-delay="100">
+        <div class="srv-photo" style="background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.52) 100%) center/cover, url('https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=900&q=85&fit=crop&crop=center') center/cover;">
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+        <div class="srv-body">
+          <h3>Inteligencia turística con IA</h3>
+          <p>Monitor reputacional, análisis de percepción del destino, benchmarking competitivo y alertas estratégicas en tiempo real.</p>
+          <ul class="checklist">
+            <li>Dashboard de posicionamiento</li>
+            <li>Tendencias de demanda</li>
+            <li>Alertas de crisis automáticas</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. Experiencias premium — experiencia turística cultural única, inmersiva -->
+      <div class="srv-card" data-delay="200">
+        <div class="srv-photo" style="background:linear-gradient(to bottom,rgba(0,0,0,.08) 0%,rgba(0,0,0,.5) 100%) center/cover, url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=85&fit=crop&crop=center') center/cover;">
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+        </div>
+        <div class="srv-body">
+          <h3>Diseño de experiencias premium</h3>
+          <p>Conceptualización de experiencias, narrativa experiencial y packaging estratégico con integración cultural y territorial.</p>
+          <ul class="checklist">
+            <li>Propuestas de valor diferenciales</li>
+            <li>Integración cultural y territorial</li>
+            <li>Branded content y series audiovisuales</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ MÉTODO ══ -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <span class="section-badge">El método AUNA</span>
+      <h2 class="h2" style="max-width:520px;margin:0 auto 1rem;">7 pasos hacia la <em>influencia</em> real</h2>
+      <p class="lead" style="max-width:52ch;margin:0 auto;text-align:center;">Hoy no se hacen campañas. Se diseña arquitectura de presencia.</p>
+    </div>
+    <div class="metodo-grid">
+      <div>
+        <div class="metodo-big">07</div>
+        <p class="metodo-desc">Un ecosistema continuo de influencia y visibilidad que convierte la comunicación en la herramienta real de posicionamiento. Haz clic en cada paso.</p>
+      </div>
+      <div class="accordion">
+        <div class="acc-item" data-delay="0"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">01</span><span class="acc-title">Diagnóstico inteligente del destino</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Percepción online</span><span class="chip">Escucha social</span><span class="chip">Reviews</span><span class="chip">Google Trends</span><span class="chip">Sentimiento internacional</span></div></div></div></div>
+        <div class="acc-item" data-delay="60"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">02</span><span class="acc-title">Construcción del relato estratégico</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Identidad experiencial</span><span class="chip">Storytelling territorial</span><span class="chip">Idea fuerza internacional</span></div></div></div></div>
+        <div class="acc-item" data-delay="120"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">03</span><span class="acc-title">Arquitectura de visibilidad</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Agenda institucional</span><span class="chip">Foros internacionales</span><span class="chip">Medios especializados</span><span class="chip">Prescriptores</span></div></div></div></div>
+        <div class="acc-item" data-delay="180"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">04</span><span class="acc-title">Contenido estratégico continuo</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Informes del destino</span><span class="chip">Storytelling audiovisual</span><span class="chip">LinkedIn institucional</span><span class="chip">Microdocumentales</span></div></div></div></div>
+        <div class="acc-item" data-delay="240"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">05</span><span class="acc-title">Eventos de alto impacto</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Foros de inversión</span><span class="chip">Encuentros sectoriales</span><span class="chip">Cobertura mediática</span></div></div></div></div>
+        <div class="acc-item" data-delay="300"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">06</span><span class="acc-title">Estrategia digital experiencial</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Series audiovisuales</span><span class="chip">Branded content</span><span class="chip">Creadores estratégicos</span></div></div></div></div>
+        <div class="acc-item" data-delay="360"><div class="acc-head" onclick="accToggle(this)"><span class="acc-num">07</span><span class="acc-title">Inteligencia continua con IA</span><span class="acc-toggle"><svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></span></div><div class="acc-body"><div class="acc-inner"><div class="chips"><span class="chip">Monitor reputacional</span><span class="chip">Dashboard posicionamiento</span><span class="chip">Alertas de crisis</span><span class="chip">Benchmarking automático</span></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ CLIENTES ══ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="split">
+      <div>
+        <span class="section-badge">Con quién trabajamos</span>
+        <h2 class="h2">Organizaciones con <em>ambición</em> de posicionarse globalmente</h2>
+        <p class="lead" style="margin-bottom:1.5rem;">Seleccionamos proyectos donde la reputación, la visibilidad cualificada y la capacidad de relación influyen directamente en la generación de oportunidades.</p>
+        <div class="esp-card">
+          <h4>Áreas de especialización</h4>
+          <ul class="checklist">
+            <li>Destinos emergentes y regiones en reposicionamiento</li>
+            <li>Proyectos hoteleros nuevos y desarrollos turísticos</li>
+            <li>Fondos de inversión turística y operadores hoteleros</li>
+            <li>Gobiernos, regiones y organismos de promoción</li>
+            <li>Turismo de lujo, experiencial y proyectos sostenibles</li>
+            <li>Desarrolladores inmobiliarios con exposición turística</li>
+          </ul>
+        </div>
+      </div>
+      <div style="position:relative;">
+        <div class="clientes-photo">
+          <div class="clientes-overlay"></div>
+          <div class="float-card tr">
+            <div class="float-num">2</div>
+            <div class="float-lbl">Mercados: España · Colombia</div>
+          </div>
+          <div class="float-card bl">
+            <div class="float-num">15+</div>
+            <div class="float-lbl">Años de experiencia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Pocos pasos con estrategia<br>te vuelven <em>muy visible</em>.</h2>
+    <a class="btn-cta" href="#" onclick="openModal();return false;" style="margin-top:0.5rem;">
+      Comenzar con AUNA
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a class="footer-logo" href="https://slateblue-mule-996479.hostingersite.com/">AUNA <span>·</span> Turismo</a>
+  <span class="footer-copy">© 2026 AUNA. Todos los derechos reservados. Comunicación & Estrategia.</span>
+</footer>
+
+<!-- ══ MODAL CUESTIONARIO ══ -->
+<div class="modal-overlay" id="modal" onclick="handleOverlay(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Cuéntanos tu proyecto</h2>
+        <p>Nuestro equipo te contactará en menos de 24h</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" placeholder="María García">
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico *</label>
+          <input type="email" placeholder="maria@empresa.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Organización / Proyecto</label>
+          <input type="text" placeholder="Nombre de tu empresa o proyecto">
+        </div>
+        <div class="form-group">
+          <label>País o región</label>
+          <input type="text" placeholder="España, Colombia…">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>¿Qué tipo de proyecto tienes? *</label>
+        <select>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option>Destino turístico / región</option>
+          <option>Proyecto hotelero o resort</option>
+          <option>Fondo o promotor de inversión turística</option>
+          <option>Organismo institucional de promoción</option>
+          <option>Desarrollo inmobiliario turístico</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>¿Cuál es tu principal objetivo ahora mismo? *</label>
+        <select>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option>Posicionarme como destino referente</option>
+          <option>Atraer inversión</option>
+          <option>Lanzar un nuevo proyecto</option>
+          <option>Mejorar mi reputación digital</option>
+          <option>Ganar visibilidad internacional</option>
+          <option>No lo tengo claro todavía</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>¿En qué fase está tu proyecto?</label>
+        <select>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option>Idea / etapa inicial</option>
+          <option>En desarrollo</option>
+          <option>Ya operativo, quiero crecer</option>
+          <option>Necesito reposicionarme</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cuéntanos más (opcional)</label>
+        <textarea placeholder="¿Qué desafío quieres resolver? ¿Tienes alguna fecha límite o contexto relevante?"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">
+        Enviar consulta
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <p class="form-note">Al enviar aceptas que AUNA se ponga en contacto contigo. Sin spam, sin compromisos.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── MODAL ──
+function openModal()  { document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal() { document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+function handleOverlay(e) { if(e.target===document.getElementById('modal')) closeModal(); }
+function submitForm() {
+  alert('¡Gracias! Hemos recibido tu consulta. Nuestro equipo te contactará en menos de 24 horas.');
+  closeModal();
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+// ── ACCORDION ──
+function accToggle(head) {
+  var item = head.closest('.acc-item');
+  var open = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(function(i){ i.classList.remove('open'); });
+  if (!open) item.classList.add('open');
+}
+
+// ── SCROLL ANIMATIONS ──
+(function(){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var d = parseInt(e.target.getAttribute('data-delay')||'0');
+        setTimeout(function(){ e.target.classList.add('visible'); }, d);
+        io.unobserve(e.target);
+      }
+    });
+  },{ threshold:.1 });
+  document.querySelectorAll('.srv-card, .acc-item').forEach(function(el){ io.observe(el); });
+})();
+
+// ── PARTICLE CANVAS ──
+(function(){
+  var c = document.getElementById('particles');
+  if(!c) return;
+  var ctx = c.getContext('2d'), pts=[];
+  function init(){
+    c.width=c.offsetWidth; c.height=c.offsetHeight; pts=[];
+    var n=Math.floor(c.width*c.height/16000);
+    for(var i=0;i<n;i++) pts.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*.9+.3});
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<115){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.strokeStyle='rgba(201,151,28,'+((1-d/115)*.14)+')'; ctx.lineWidth=.5; ctx.stroke(); }
+      }
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,pts[i].r,0,Math.PI*2); ctx.fillStyle='rgba(201,151,28,.38)'; ctx.fill();
+      pts[i].x+=pts[i].vx; pts[i].y+=pts[i].vy;
+      if(pts[i].x<0||pts[i].x>c.width) pts[i].vx*=-1;
+      if(pts[i].y<0||pts[i].y>c.height) pts[i].vy*=-1;
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',init); init(); draw();
+})();
+</script>
+
+</body>
+</html>
